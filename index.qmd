@@ -1,0 +1,60 @@
+---
+title: "Employee Health Record"
+format:
+  dashboard:
+    orientation: columns
+    nav-buttons:
+      - icon: github
+        href: https://github.com/immawan?tab=repositories
+        aria-label: GitHub
+logo: images/health-report.png
+logo-alt: logo
+---
+
+```{r}
+if(!require(pacman)) install.packages("pacman")
+pacman::p_load(tidyverse,
+               googlesheets4,
+               httpuv,
+               reactable,
+               plotly)
+
+gs4_auth()
+sheet_url <- "https://docs.google.com/spreadsheets/d/1KzCF9fkvcIlPpXALwZBa7Z3XWlliEtLXIIqpfULxFfI/edit?usp=sharing"
+dt_raw <- read_sheet(sheet_url)
+```
+
+# Reports
+
+## {.sidebar}
+
+Disini tempat pilih nama
+
+## Column 1 {width="60%"}
+
+### Plot 1
+
+```{r}
+#| title: Highway vs. City Mileage
+p <- ggplot(mpg, aes(x = cty, y = hwy)) + geom_point()
+ggplotly(p)
+```
+
+### Plot 2
+
+```{r}
+#| title: Drive Types
+p2 <- ggplot(mpg, aes(x = drv)) + geom_bar()
+ggplotly(p2)
+```
+
+## Column 2 {width="40%"}
+
+```{r}
+#| title: MPG Table
+reactable(mpg)
+```
+
+# Data
+
+# About
